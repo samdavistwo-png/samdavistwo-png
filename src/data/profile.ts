@@ -45,18 +45,29 @@ export const LANGUAGE_COLORS: Record<string, string> = {
 
 export const PROFILE_USERNAME = 'samdavistwo-png';
 export const PROFILE_URL = `https://github.com/${PROFILE_USERNAME}`;
+export const DISCORD_URL = 'https://discord.gg/RH5Em79G';
+export const LINKEDIN_URL =
+  'https://www.linkedin.com/in/sam-davis-henry-r-11128b376?utm_source=share_via&utm_content=profile&utm_medium=member_android';
 
 export const SAM_LINKS = [
-  { label: 'github.com/samdavistwo-png', href: PROFILE_URL },
+  { label: 'github.com/samdavistwo-png', href: PROFILE_URL, icon: 'github' as const },
+  { label: 'discord.gg/RH5Em79G', href: DISCORD_URL, icon: 'discord' as const },
+  {
+    label: 'linkedin.com/in/sam-davis-henry-r',
+    href: LINKEDIN_URL,
+    icon: 'linkedin' as const,
+  },
   {
     label: 'creating-a-jarvis-on-mobile-is-possible',
     href: `${PROFILE_URL}/creating-a-jarvis-on-mobile-is-possible`,
+    icon: 'link' as const,
   },
   {
     label: 'repotech-telegram-bot',
     href: `${PROFILE_URL}/repotech-telegram-bot`,
+    icon: 'link' as const,
   },
-  { label: 'SDH-GPT', href: `${PROFILE_URL}/SDH-GPT` },
+  { label: 'SDH-GPT', href: `${PROFILE_URL}/SDH-GPT`, icon: 'link' as const },
 ];
 
 export const DEFAULT_PINNED_REPOS: PinnedRepo[] = [
@@ -176,7 +187,7 @@ export const UPDATED_README_MARKDOWN = `<div align="center">
       </details>
     </td>
     <td width="32%" align="center" valign="middle">
-      <img src="./assets/sdh-emblem.svg" width="165" alt="SDH cyber shield emblem" />
+      <img src="./assets/sdh-emblem.gif" width="175" alt="Animated SDH cyber shield emblem" />
     </td>
   </tr>
 </table>
@@ -197,7 +208,7 @@ export const UPDATED_README_MARKDOWN = `<div align="center">
       </div>
     </td>
     <td width="32%" align="center" valign="middle">
-      <img src="./assets/cyber-node.svg" width="180" alt="Minimal terminal illustration" />
+      <img src="./assets/cyber-node.gif" width="190" alt="Animated hacker terminal illustration" />
     </td>
   </tr>
 </table>
@@ -232,6 +243,8 @@ export const UPDATED_README_MARKDOWN = `<div align="center">
   <br />
   <ul>
     <li><a href="https://github.com/samdavistwo-png">GitHub Profile</a></li>
+    <li><a href="https://discord.gg/RH5Em79G">Discord Server</a></li>
+    <li><a href="https://www.linkedin.com/in/sam-davis-henry-r-11128b376?utm_source=share_via&utm_content=profile&utm_medium=member_android">LinkedIn Profile</a></li>
     <li><a href="https://github.com/samdavistwo-png/creating-a-jarvis-on-mobile-is-possible">MISSION 01 // JACK</a></li>
     <li><a href="https://github.com/samdavistwo-png/repotech-telegram-bot">MISSION 02 // Repotech Telegram Bot</a></li>
     <li><a href="https://github.com/samdavistwo-png/SDH-GPT">MISSION 03 // SDH-GPT</a></li>
@@ -239,6 +252,12 @@ export const UPDATED_README_MARKDOWN = `<div align="center">
 </details>
 
 <div align="center">
+
+<a href="https://github.com/samdavistwo-png"><img src="https://img.shields.io/badge/GitHub-samdavistwo--png-181717?style=flat-square&logo=github" alt="GitHub" /></a>
+<a href="https://discord.gg/RH5Em79G"><img src="https://img.shields.io/badge/Discord-Join-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
+<a href="https://www.linkedin.com/in/sam-davis-henry-r-11128b376?utm_source=share_via&utm_content=profile&utm_medium=member_android"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+
+<br /><br />
 
 *"Build quietly. Let the repositories make the noise."*
 
@@ -314,19 +333,25 @@ export async function fetchGitHubProfileData(): Promise<{
   const repos: PinnedRepo[] =
     rawRepos.length > 0
       ? rawRepos
-          .map((r) => ({
-            name: r.name,
-            description:
-              r.description ||
-              knownDescriptions.get(r.name) ||
-              'Explore the source code and documentation on GitHub.',
-            language: r.language || 'Markdown',
-            languageColor: LANGUAGE_COLORS[r.language || 'Markdown'] || '#64748b',
-            stars: r.stargazers_count || 0,
-            forks: r.forks_count || 0,
-            href: r.html_url,
-            isPublic: !r.private,
-          }))
+          .map((r) => {
+            const rawDesc = r.description?.trim() || '';
+            const isGeneric =
+              !rawDesc || rawDesc.toLowerCase().includes('project created by portable');
+            return {
+              name: r.name,
+              description: isGeneric
+                ? knownDescriptions.get(r.name) ||
+                  rawDesc ||
+                  'Explore the source code and documentation on GitHub.'
+                : rawDesc,
+              language: r.language || 'Markdown',
+              languageColor: LANGUAGE_COLORS[r.language || 'Markdown'] || '#64748b',
+              stars: r.stargazers_count || 0,
+              forks: r.forks_count || 0,
+              href: r.html_url,
+              isPublic: !r.private,
+            };
+          })
           .sort((a, b) => {
             if (b.stars !== a.stars) return b.stars - a.stars;
             const fa = featuredOrder.get(a.name) ?? 99;

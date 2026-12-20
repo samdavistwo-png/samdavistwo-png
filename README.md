@@ -25,7 +25,7 @@
       </details>
     </td>
     <td width="32%" align="center" valign="middle">
-      <img src="./assets/sdh-emblem.svg" width="165" alt="SDH cyber shield emblem" />
+      <img src="./assets/sdh-emblem.gif" width="175" alt="Animated SDH cyber shield emblem" />
     </td>
   </tr>
 </table>
@@ -46,7 +46,7 @@
       </div>
     </td>
     <td width="32%" align="center" valign="middle">
-      <img src="./assets/cyber-node.svg" width="180" alt="Minimal terminal illustration" />
+      <img src="./assets/cyber-node.gif" width="190" alt="Animated hacker terminal illustration" />
     </td>
   </tr>
 </table>
@@ -81,6 +81,8 @@
   <br />
   <ul>
     <li><a href="https://github.com/samdavistwo-png">GitHub Profile</a></li>
+    <li><a href="https://discord.gg/RH5Em79G">Discord Server</a></li>
+    <li><a href="https://www.linkedin.com/in/sam-davis-henry-r-11128b376?utm_source=share_via&utm_content=profile&utm_medium=member_android">LinkedIn Profile</a></li>
     <li><a href="https://github.com/samdavistwo-png/creating-a-jarvis-on-mobile-is-possible">MISSION 01 // JACK</a></li>
     <li><a href="https://github.com/samdavistwo-png/repotech-telegram-bot">MISSION 02 // Repotech Telegram Bot</a></li>
     <li><a href="https://github.com/samdavistwo-png/SDH-GPT">MISSION 03 // SDH-GPT</a></li>
@@ -88,6 +90,12 @@
 </details>
 
 <div align="center">
+
+<a href="https://github.com/samdavistwo-png"><img src="https://img.shields.io/badge/GitHub-samdavistwo--png-181717?style=flat-square&logo=github" alt="GitHub" /></a>
+<a href="https://discord.gg/RH5Em79G"><img src="https://img.shields.io/badge/Discord-Join-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord" /></a>
+<a href="https://www.linkedin.com/in/sam-davis-henry-r-11128b376?utm_source=share_via&utm_content=profile&utm_medium=member_android"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+
+<br /><br />
 
 *"Build quietly. Let the repositories make the noise."*
 

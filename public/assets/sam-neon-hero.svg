@@ -1,17 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440">
   <defs>
-    <radialGradient id="stageGlow" cx="50%" cy="48%" r="45%">
-      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.22"/>
-      <stop offset="48%" stop-color="#06b6d4" stop-opacity="0.08"/>
+    <radialGradient id="stageGlow" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.28"/>
+      <stop offset="46%" stop-color="#06b6d4" stop-opacity="0.1"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="neonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#c084fc"/>
-      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="0%" stop-color="#d946ef"/>
+      <stop offset="45%" stop-color="#8b5cf6"/>
       <stop offset="100%" stop-color="#00e5ff"/>
     </linearGradient>
-    <filter id="neonBloom" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="8" result="blur"/>
+    <linearGradient id="floorGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#a855f7" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#00e5ff" stop-opacity="0.4"/>
+      <stop offset="70%" stop-color="#a855f7" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="neonBloom" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -21,25 +28,31 @@
 
   <rect width="1200" height="440" fill="#000000"/>
   <rect width="1200" height="440" fill="url(#stageGlow)"/>
+  <ellipse cx="600" cy="406" rx="340" ry="18" fill="url(#floorGlow)"/>
 
-  <!-- Centered glowing neon cyber mask (GitHub-README-native animated SVG fallback) -->
-  <g transform="translate(600, 218)" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#neonBloom)">
-    <animate attributeName="opacity" values="0.88;1;0.88" dur="3.6s" repeatCount="indefinite"/>
-    <!-- Outer mask rim -->
-    <path d="M0,-148 C58,-144 102,-106 106,-36 C108,26 88,82 54,122 C30,148 12,158 0,162 C-12,158 -30,148 -54,122 C-88,82 -108,26 -106,-36 C-102,-106 -58,-144 0,-148 Z" stroke="url(#neonGrad)" stroke-width="5"/>
-    <!-- Inner forehead arc -->
-    <path d="M0,-128 C44,-122 78,-90 84,-44 M0,-128 C-44,-122 -78,-90 -84,-44" stroke="#a855f7" stroke-width="2.5" opacity="0.8"/>
-    <!-- Sharp cyber brows -->
-    <path d="M16,-44 C38,-68 68,-68 88,-50 M-16,-44 C-38,-68 -68,-68 -88,-50" stroke="#c084fc" stroke-width="6"/>
-    <!-- Luminous slanted eyes -->
+  <!-- Faint flanking profile silhouettes echoing the animated split -->
+  <g transform="translate(275, 222) scale(0.76)" fill="none" stroke="#a855f7" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round">
+    <path d="M0,-148 C58,-144 92,-106 96,-36 C98,26 78,82 44,122 C20,148 6,158 -6,162"/>
+    <path d="M18,-28 L66,-30 L56,-16 L24,-18 Z"/>
+    <path d="M0,48 C28,50 56,56 76,34"/>
+  </g>
+  <g transform="translate(925, 222) scale(-0.76, 0.76)" fill="none" stroke="#00e5ff" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round">
+    <path d="M0,-148 C58,-144 92,-106 96,-36 C98,26 78,82 44,122 C20,148 6,158 -6,162"/>
+    <path d="M18,-28 L66,-30 L56,-16 L24,-18 Z"/>
+    <path d="M0,48 C28,50 56,56 76,34"/>
+  </g>
+
+  <!-- Centered glowing neon cyber mask -->
+  <g transform="translate(600, 214)" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#neonBloom)">
+    <animate attributeName="opacity" values="0.9;1;0.9" dur="3.6s" repeatCount="indefinite"/>
+    <path d="M0,-148 C58,-144 102,-106 106,-36 C108,26 88,82 54,122 C30,148 12,158 0,162 C-12,158 -30,148 -54,122 C-88,82 -108,26 -106,-36 C-102,-106 -58,-144 0,-148 Z" stroke="url(#neonGrad)" stroke-width="5.5"/>
+    <path d="M0,-128 C44,-122 78,-90 84,-44 M0,-128 C-44,-122 -78,-90 -84,-44" stroke="#a855f7" stroke-width="2.4" opacity="0.8"/>
+    <path d="M16,-44 C38,-68 68,-68 88,-50 M-16,-44 C-38,-68 -68,-68 -88,-50" stroke="#e879f9" stroke-width="6"/>
     <path d="M22,-28 L52,-38 L78,-30 L64,-18 L34,-20 Z" stroke="#00e5ff" stroke-width="4.5"/>
     <path d="M-22,-28 L-52,-38 L-78,-30 L-64,-18 L-34,-20 Z" stroke="#00e5ff" stroke-width="4.5"/>
-    <!-- Nasal bridge -->
     <path d="M0,-44 L12,18 L0,28 L-12,18 Z" stroke="#a855f7" stroke-width="3.5"/>
-    <!-- Sweeping neon grin & styled cyber contour -->
     <path d="M0,48 C22,46 42,58 64,54 C76,50 82,36 86,24 M0,48 C-22,46 -42,58 -64,54 C-76,50 -82,36 -86,24" stroke="url(#neonGrad)" stroke-width="5.5"/>
     <path d="M0,72 C32,74 62,62 80,38 M0,72 C-32,74 -62,62 -80,38" stroke="#00e5ff" stroke-width="5.5"/>
-    <!-- Chin chevron -->
     <path d="M0,140 L18,108 L8,90 L0,84 L-8,90 L-18,108 Z" stroke="#00e5ff" stroke-width="4.5"/>
   </g>
 </svg>

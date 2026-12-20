@@ -1,63 +1,119 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
   <defs>
-    <radialGradient id="bg" cx="50%" cy="40%" r="60%">
-      <stop offset="0%" stop-color="#171923"/>
-      <stop offset="65%" stop-color="#0b0d12"/>
-      <stop offset="100%" stop-color="#050609"/>
+    <radialGradient id="bg" cx="50%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#1e2438"/>
+      <stop offset="52%" stop-color="#0b0e16"/>
+      <stop offset="100%" stop-color="#040508"/>
+    </radialGradient>
+    <radialGradient id="visorHalo" cx="50%" cy="48%" r="28%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#8b5cf6" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#e5e7eb"/>
-      <stop offset="50%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#a855f7"/>
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="35%" stop-color="#38bdf8"/>
+      <stop offset="70%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
     </linearGradient>
-    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="5" result="blur"/>
+    <linearGradient id="hoodRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="52%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="cloakFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111521"/>
+      <stop offset="100%" stop-color="#05070c"/>
+    </linearGradient>
+    <linearGradient id="promptGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#7dd3fc"/>
+    </linearGradient>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5.5" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
+    <filter id="rimGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="circleClip">
+      <circle cx="200" cy="200" r="186"/>
+    </clipPath>
   </defs>
 
-  <rect width="400" height="400" fill="url(#bg)"/>
+  <g clip-path="url(#circleClip)">
+    <rect width="400" height="400" fill="url(#bg)"/>
+    <rect width="400" height="400" fill="url(#visorHalo)"/>
 
-  <!-- Subtle dark concentric rings -->
-  <circle cx="200" cy="200" r="176" fill="none" stroke="url(#ringGrad)" stroke-width="4" opacity="0.85"/>
-  <circle cx="200" cy="200" r="158" fill="none" stroke="#ffffff" stroke-width="1" stroke-opacity="0.12" stroke-dasharray="10 8"/>
+    <!-- Subtle radial scan grid -->
+    <g stroke="#38bdf8" stroke-opacity="0.09" stroke-width="0.8" fill="none">
+      <circle cx="200" cy="200" r="112"/>
+      <circle cx="200" cy="200" r="144"/>
+      <circle cx="200" cy="200" r="168" stroke-dasharray="3 6"/>
+      <line x1="20" y1="200" x2="380" y2="200" stroke-opacity="0.05"/>
+      <line x1="200" y1="20" x2="200" y2="380" stroke-opacity="0.05"/>
+    </g>
 
-  <!-- Subtle digital rain specks -->
-  <g fill="#38bdf8" opacity="0.22" font-family="monospace" font-size="11">
-    <text x="68" y="110">01</text>
-    <text x="312" y="128">10</text>
-    <text x="58" y="218">11</text>
-    <text x="318" y="242">00</text>
-    <text x="86" y="302">0x</text>
-    <text x="296" y="308">ff</text>
+    <!-- Atmospheric circuit ticks -->
+    <g fill="#7dd3fc" opacity="0.28" font-family="ui-monospace, monospace" font-size="10" letter-spacing="1.2">
+      <text x="58" y="106">0101</text>
+      <text x="312" y="114">1010</text>
+      <text x="44" y="218">0x7F</text>
+      <text x="320" y="230">SDH</text>
+      <text x="72" y="302">::</text>
+      <text x="314" y="302">::</text>
+    </g>
+
+    <!-- Shoulders & layered cyber hoodie -->
+    <path d="M68 384 C80 296 118 256 164 244 L236 244 C282 256 320 296 332 384 Z" fill="url(#cloakFill)" stroke="url(#hoodRim)" stroke-width="3.2" stroke-linejoin="round"/>
+    <!-- Shoulder armor crease lines -->
+    <path d="M108 320 C122 288 142 268 168 258" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-opacity="0.45"/>
+    <path d="M292 320 C278 288 258 268 232 258" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-opacity="0.5"/>
+    <!-- Collar V seam -->
+    <path d="M150 250 L200 326 L250 250" fill="#06080f" stroke="#cbd5e1" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Drawstrings -->
+    <path d="M174 264 L167 316" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="166" cy="319" r="2.2" fill="#e2e8f0"/>
+    <path d="M226 264 L233 316" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-opacity="0.85"/>
+    <circle cx="234" cy="319" r="2.2" fill="#38bdf8"/>
+
+    <!-- Sculpted outer hood with crisp neon rim -->
+    <path d="M112 246 C100 174 122 92 200 66 C278 92 300 174 288 246 C270 258 250 262 234 256 C250 218 252 158 200 130 C148 158 150 218 166 256 C150 262 130 258 112 246 Z" fill="#090c14" stroke="url(#hoodRim)" stroke-width="3.2" stroke-linejoin="round" filter="url(#rimGlow)"/>
+
+    <!-- Inner hood sculptural folds -->
+    <path d="M132 234 C124 172 142 110 200 88 C258 110 276 172 268 234" fill="none" stroke="#a855f7" stroke-width="1.4" stroke-opacity="0.5"/>
+    <path d="M144 224 C138 176 152 124 200 106 C248 124 262 176 256 224" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-opacity="0.55"/>
+
+    <!-- Deep shadowed face cavity -->
+    <ellipse cx="200" cy="190" rx="48" ry="59" fill="#020306"/>
+    <!-- Subtle inner cheek rim lighting -->
+    <path d="M156 176 C154 202 162 224 174 236" fill="none" stroke="#a855f7" stroke-width="1.3" stroke-opacity="0.5"/>
+    <path d="M244 176 C246 202 238 224 226 236" fill="none" stroke="#38bdf8" stroke-width="1.3" stroke-opacity="0.6"/>
+
+    <!-- Razor-sharp glowing terminal visor >_ -->
+    <g filter="url(#softGlow)">
+      <path d="M170 173 L201 192 L170 211" fill="none" stroke="url(#promptGrad)" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="208" y1="211" x2="230" y2="211" stroke="#38bdf8" stroke-width="5.2" stroke-linecap="round"/>
+    </g>
+    <!-- Crisp inner white highlight -->
+    <path d="M170 173 L201 192 L170 211" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Sleek angled laptop lid reflection in foreground -->
+    <path d="M118 378 L142 320 L258 320 L282 378 Z" fill="#0a0e18" stroke="#e2e8f0" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M128 372 L148 326 L252 326 L272 372 Z" fill="none" stroke="#38bdf8" stroke-width="0.9" stroke-opacity="0.45"/>
+    <!-- Emblem glow on laptop back -->
+    <polygon points="200,336 211,342 211,354 200,360 189,354 189,342" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+    <circle cx="200" cy="348" r="3" fill="#ffffff"/>
   </g>
 
-  <!-- Shoulders & hoodie silhouette -->
-  <path d="M84 366 C94 294 128 260 168 250 L232 250 C272 260 306 294 316 366 Z" fill="#07090d" stroke="#f1f5f9" stroke-width="3.5" stroke-linejoin="round"/>
-  <path d="M148 255 L200 326 L252 255" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/>
-  <!-- Hoodie drawstrings -->
-  <path d="M174 268 L168 320" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M226 268 L232 320" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
-
-  <!-- Outer hood -->
-  <path d="M118 242 C108 176 126 98 200 76 C274 98 292 176 282 242 C266 254 248 258 232 252 C246 218 248 164 200 138 C152 164 154 218 168 252 C152 258 134 254 118 242 Z" fill="#0b0e14" stroke="#f8fafc" stroke-width="3.5" stroke-linejoin="round"/>
-
-  <!-- Inner hood fold highlight -->
-  <path d="M138 228 C132 176 146 116 200 98 C254 116 268 176 262 228" fill="none" stroke="#94a3b8" stroke-width="1.8" opacity="0.7"/>
-
-  <!-- Shadowed face void -->
-  <ellipse cx="200" cy="192" rx="48" ry="58" fill="#020306"/>
-
-  <!-- Glowing cyber visor / prompt symbol -->
-  <g filter="url(#glow)">
-    <path d="M174 176 L202 194 L174 212" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <line x1="208" y1="212" x2="228" y2="212" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
-  </g>
-
-  <!-- Subtle shoulder laptop edge -->
-  <path d="M132 362 L148 318 L252 318 L268 362 Z" fill="#0f172a" stroke="#e2e8f0" stroke-width="2.5" stroke-linejoin="round"/>
-  <circle cx="200" cy="340" r="6" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <!-- Crisp metallic outer bezel -->
+  <circle cx="200" cy="200" r="186" fill="none" stroke="url(#ringGrad)" stroke-width="4.5"/>
+  <circle cx="200" cy="200" r="192" fill="none" stroke="#0f172a" stroke-width="1" stroke-opacity="0.35"/>
 </svg>

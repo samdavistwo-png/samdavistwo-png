@@ -1,46 +1,94 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280">
   <defs>
     <clipPath id="globeClip">
-      <circle cx="130" cy="128" r="64"/>
+      <circle cx="140" cy="138" r="66"/>
     </clipPath>
+    <linearGradient id="shieldBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="neonRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00e5ff">
+        <animate attributeName="stop-color" values="#00e5ff;#a855f7;#38bdf8;#00e5ff" dur="4s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#a855f7">
+        <animate attributeName="stop-color" values="#a855f7;#38bdf8;#00e5ff;#a855f7" dur="4s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    <linearGradient id="scanSweep" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00e5ff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+    </linearGradient>
   </defs>
 
-  <!-- Outer bold broken circular wreath ring -->
-  <path d="M74 206 A98 98 0 1 1 186 206" fill="none" stroke="#111827" stroke-width="11" stroke-linecap="round"/>
-  <path d="M92 218 A98 98 0 0 0 168 218" fill="none" stroke="#111827" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 8"/>
+  <rect width="280" height="280" fill="#ffffff"/>
 
-  <!-- Subtle stylized laurel leaves -->
-  <g fill="#111827">
-    <!-- Left wreath -->
-    <ellipse cx="52" cy="166" rx="14" ry="6" transform="rotate(-55 52 166)"/>
-    <ellipse cx="44" cy="134" rx="14" ry="6" transform="rotate(-82 44 134)"/>
-    <ellipse cx="48" cy="100" rx="14" ry="6" transform="rotate(-112 48 100)"/>
-    <ellipse cx="64" cy="70" rx="14" ry="6" transform="rotate(-138 64 70)"/>
-    <ellipse cx="88" cy="47" rx="13" ry="5.5" transform="rotate(-158 88 47)"/>
-    <!-- Right wreath -->
-    <ellipse cx="208" cy="166" rx="14" ry="6" transform="rotate(55 208 166)"/>
-    <ellipse cx="216" cy="134" rx="14" ry="6" transform="rotate(82 216 134)"/>
-    <ellipse cx="212" cy="100" rx="14" ry="6" transform="rotate(112 212 100)"/>
-    <ellipse cx="196" cy="70" rx="14" ry="6" transform="rotate(138 196 70)"/>
-    <ellipse cx="172" cy="47" rx="13" ry="5.5" transform="rotate(158 172 47)"/>
+  <!-- Rotating outer cyber radar ring -->
+  <g transform="translate(140,138)">
+    <circle r="122" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="6 8">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="112" fill="none" stroke="#06b6d4" stroke-width="1.4" stroke-opacity="0.45" stroke-dasharray="30 18">
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="9s" repeatCount="indefinite"/>
+    </circle>
   </g>
 
-  <!-- Central globe grid -->
-  <circle cx="130" cy="128" r="64" fill="#f8fafc" stroke="#111827" stroke-width="3.5"/>
-  <g clip-path="url(#globeClip)" fill="none" stroke="#111827" stroke-width="1.8" opacity="0.85">
-    <ellipse cx="130" cy="128" rx="30" ry="64"/>
-    <ellipse cx="130" cy="128" rx="52" ry="64"/>
-    <line x1="66" y1="128" x2="194" y2="128"/>
-    <line x1="66" y1="98" x2="194" y2="98"/>
-    <line x1="66" y1="158" x2="194" y2="158"/>
-    <line x1="130" y1="64" x2="130" y2="192"/>
+  <!-- Bold open crest frame -->
+  <path d="M76 218 A102 102 0 1 1 204 218" fill="none" stroke="#0f172a" stroke-width="8.5" stroke-linecap="round"/>
+  <path d="M98 232 A102 102 0 0 0 182 232" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 6"/>
+
+  <!-- Botanical laurel leaves with subtle breathe -->
+  <g fill="#0f172a">
+    <animate attributeName="opacity" values="0.88;1;0.88" dur="3.2s" repeatCount="indefinite"/>
+    <path d="M62 192 C48 186 44 172 52 162 C62 170 68 182 62 192 Z"/>
+    <path d="M48 164 C35 156 34 140 44 132 C54 142 58 156 48 164 Z"/>
+    <path d="M44 134 C34 122 38 106 50 102 C56 114 55 128 44 134 Z"/>
+    <path d="M52 102 C46 88 54 72 67 72 C69 84 64 98 52 102 Z"/>
+    <path d="M70 74 C68 59 79 47 92 51 C91 63 82 73 70 74 Z"/>
+    <path d="M95 54 C97 41 110 34 121 40 C116 51 106 56 95 54 Z"/>
+
+    <path d="M218 192 C232 186 236 172 228 162 C218 170 212 182 218 192 Z"/>
+    <path d="M232 164 C245 156 246 140 236 132 C226 142 222 156 232 164 Z"/>
+    <path d="M236 134 C246 122 242 106 230 102 C224 114 225 128 236 134 Z"/>
+    <path d="M228 102 C234 88 226 72 213 72 C211 84 216 98 228 102 Z"/>
+    <path d="M210 74 C212 59 201 47 188 51 C189 63 198 73 210 74 Z"/>
+    <path d="M185 54 C183 41 170 34 159 40 C164 51 174 56 185 54 Z"/>
   </g>
 
-  <!-- Central cyber shield silhouette with SDH monogram -->
-  <path d="M130 78 L168 94 L164 138 C161 160 147 175 130 184 C113 175 99 160 96 138 L92 94 Z" fill="#111827" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"/>
-  <path d="M130 91 L155 102 L152 134 C150 150 140 162 130 168 C120 162 110 150 108 134 L105 102 Z" fill="none" stroke="#38bdf8" stroke-width="1.6" opacity="0.9"/>
-  <text x="130" y="136" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="700" letter-spacing="2">SDH</text>
+  <!-- Central globe wireframe + sweeping radar scan -->
+  <circle cx="140" cy="138" r="66" fill="#f1f5f9" stroke="#0f172a" stroke-width="3"/>
+  <g clip-path="url(#globeClip)">
+    <g fill="none" stroke="#0f172a" stroke-width="1.35" opacity="0.65">
+      <ellipse cx="140" cy="138" rx="22" ry="66"/>
+      <ellipse cx="140" cy="138" rx="46" ry="66"/>
+      <line x1="74" y1="138" x2="206" y2="138"/>
+      <line x1="74" y1="112" x2="206" y2="112"/>
+      <line x1="74" y1="164" x2="206" y2="164"/>
+      <line x1="74" y1="88" x2="206" y2="88"/>
+      <line x1="74" y1="188" x2="206" y2="188"/>
+      <line x1="140" y1="72" x2="140" y2="204"/>
+    </g>
+    <rect x="70" y="60" width="140" height="24" fill="url(#scanSweep)">
+      <animate attributeName="y" values="58;198;58" dur="3.4s" repeatCount="indefinite"/>
+    </rect>
+  </g>
 
-  <!-- Bottom node -->
-  <circle cx="130" cy="222" r="5" fill="#111827"/>
+  <!-- Floating animated cyber shield -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0,0; 0,-4; 0,0" dur="3s" repeatCount="indefinite"/>
+    <path d="M140 82 L182 99 L178 148 C174 174 159 191 140 202 C121 191 106 174 102 148 L98 99 Z" fill="url(#shieldBg)" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M140 94 L170 106 L167 146 C164 166 152 180 140 189 C128 180 116 166 113 146 L110 106 Z" fill="none" stroke="url(#neonRim)" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M130 114 L140 106 L150 114" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <animate attributeName="stroke" values="#38bdf8;#e879f9;#38bdf8" dur="2.6s" repeatCount="indefinite"/>
+    </path>
+    <text x="140" y="148" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="25" font-weight="700" letter-spacing="2.5">SDH</text>
+    <line x1="122" y1="158" x2="158" y2="158" stroke="url(#neonRim)" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Pulsing anchor diamond -->
+  <polygon points="140,224 146,232 140,240 134,232" fill="#0f172a"/>
+  <circle cx="140" cy="232" r="2.2" fill="#38bdf8">
+    <animate attributeName="r" values="1.6;3.2;1.6" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
 </svg>

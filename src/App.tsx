@@ -4,11 +4,13 @@ import { CyberMaskHero } from './components/CyberMaskHero';
 import { TypingLine } from './components/TypingLine';
 import { GitHubAnalytics } from './components/GitHubAnalytics';
 import { ContributionSnake } from './components/ContributionSnake';
+import { AchievementBadges } from './components/AchievementBadges';
 import {
-  ACHIEVEMENTS,
   DEFAULT_PINNED_REPOS,
+  DISCORD_URL,
   FALLBACK_LANGUAGES,
   LEARNING_ITEMS,
+  LINKEDIN_URL,
   PROFILE_URL,
   PROFILE_USERNAME,
   PURPOSE_ITEMS,
@@ -201,9 +203,23 @@ export default function App() {
 
               {SAM_LINKS.map((link) => (
                 <li key={link.href} className="flex items-start gap-2.5">
-                  <svg viewBox="0 0 16 16" className="mt-0.5 h-4 w-4 shrink-0 fill-[#656d76]" aria-hidden="true">
-                    <path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z" />
-                  </svg>
+                  {link.icon === 'discord' ? (
+                    <svg viewBox="0 0 24 24" className="mt-0.5 h-4 w-4 shrink-0 fill-[#5865F2]" aria-hidden="true">
+                      <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z" />
+                    </svg>
+                  ) : link.icon === 'linkedin' ? (
+                    <svg viewBox="0 0 24 24" className="mt-0.5 h-4 w-4 shrink-0 fill-[#0A66C2]" aria-hidden="true">
+                      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065Zm1.782 13.019H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z" />
+                    </svg>
+                  ) : link.icon === 'github' ? (
+                    <svg viewBox="0 0 16 16" className="mt-0.5 h-4 w-4 shrink-0 fill-[#1f2328]" aria-hidden="true">
+                      <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" />
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 16 16" className="mt-0.5 h-4 w-4 shrink-0 fill-[#656d76]" aria-hidden="true">
+                      <path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z" />
+                    </svg>
+                  )}
                   <a
                     href={link.href}
                     target="_blank"
@@ -216,26 +232,10 @@ export default function App() {
               ))}
             </ul>
 
-            {/* Achievements section matching video sidebar */}
+            {/* Achievements section with metallic hexagonal badges */}
             <div className="space-y-2.5 border-b border-[#d0d7de] pb-5">
               <h2 className="text-[15px] font-semibold text-[#1f2328]">Achievements</h2>
-              <div className="flex flex-wrap items-center gap-2.5">
-                {ACHIEVEMENTS.map((item) => (
-                  <div
-                    key={item.label}
-                    title={`${item.label}: ${item.detail}`}
-                    className="flex h-14 w-14 flex-col items-center justify-center rounded-full border-2 shadow-xs"
-                    style={{ borderColor: item.color, backgroundColor: item.bg }}
-                  >
-                    <span className="text-lg leading-none" aria-hidden="true">
-                      {item.glyph}
-                    </span>
-                    <span className="mt-0.5 text-[9px] font-bold text-[#1f2328]">
-                      {item.label}
-                    </span>
-                  </div>
-                ))}
-              </div>
+              <AchievementBadges />
             </div>
 
             {/* Handy Copy README button for Sam to paste into GitHub */}
@@ -267,16 +267,21 @@ export default function App() {
                   className="overflow-hidden rounded-md border border-[#d0d7de] bg-white"
                 >
                   {/* Breadcrumb bar */}
-                  <div className="flex items-center justify-between px-4 py-2.5 text-xs text-[#656d76]">
-                    <div className="font-mono">
-                      <span className="font-medium text-[#1f2328]">{PROFILE_USERNAME}</span>
-                      <span className="mx-1 text-[#8c959f]">/</span>
-                      <span>README.md</span>
+                  <div className="flex items-center justify-between border-b border-[#eaeef2] bg-[#f6f8fa]/60 px-4 py-2 text-xs text-[#656d76]">
+                    <div className="flex items-center gap-2 font-mono">
+                      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 fill-[#656d76]" aria-hidden="true">
+                        <path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z" />
+                      </svg>
+                      <span>
+                        <span className="font-semibold text-[#1f2328]">{PROFILE_USERNAME}</span>
+                        <span className="mx-1 text-[#8c959f]">/</span>
+                        <span>README.md</span>
+                      </span>
                     </div>
                     <button
                       type="button"
                       onClick={() => setShowReadmeSource((prev) => !prev)}
-                      className="cursor-pointer rounded px-2 py-0.5 text-xs text-[#656d76] hover:bg-[#f6f8fa] hover:text-[#1f2328]"
+                      className="cursor-pointer rounded border border-transparent px-2 py-0.5 text-xs font-medium text-[#57606a] transition-colors hover:border-[#d0d7de] hover:bg-white hover:text-[#1f2328]"
                     >
                       {showReadmeSource ? 'Rendered' : 'Raw'}
                     </button>
@@ -287,7 +292,7 @@ export default function App() {
                       {UPDATED_README_MARKDOWN}
                     </pre>
                   ) : (
-                    <div className="space-y-8 px-5 pb-8 sm:px-7">
+                    <div className="space-y-8 px-5 pt-5 pb-8 sm:px-7 sm:pt-6">
                       {/* 1. Dramatic Pitch-Black 3D Rotating Neon Cyber Mask Hero */}
                       <CyberMaskHero />
 
@@ -355,8 +360,8 @@ export default function App() {
 
                         <div className="flex justify-center">
                           <img
-                            src="/assets/sdh-emblem.svg"
-                            alt="SDH cyber shield emblem"
+                            src="/assets/sdh-emblem.gif"
+                            alt="Animated SDH cyber shield emblem"
                             className="h-44 w-44 object-contain"
                           />
                         </div>
@@ -386,9 +391,9 @@ export default function App() {
 
                         <div className="flex justify-center">
                           <img
-                            src="/assets/cyber-node.svg"
-                            alt="Minimal terminal and automation illustration"
-                            className="h-36 w-44 object-contain"
+                            src="/assets/cyber-node.gif"
+                            alt="Animated hacker terminal illustration"
+                            className="h-36 w-48 object-contain"
                           />
                         </div>
                       </div>
@@ -469,22 +474,49 @@ export default function App() {
                           </div>
                         </details>
 
-                        {/* Closing italic quote matching video */}
+                        {/* Closing italic quote + social icons row */}
                         <div className="space-y-3 pt-4 text-center">
                           <p className="text-sm italic text-[#1f2328]">
                             &ldquo;Build quietly. Let the repositories make the noise.&rdquo;
                           </p>
-                          <a
-                            href={PROFILE_URL}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center justify-center rounded-full border border-[#d0d7de] p-2 text-[#1f2328] transition-colors hover:bg-[#f6f8fa]"
-                            aria-label="Open Sam Davis Henry R GitHub Profile"
-                          >
-                            <svg viewBox="0 0 16 16" className="h-5 w-5 fill-[#0969da]" aria-hidden="true">
-                              <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" />
-                            </svg>
-                          </a>
+                          <div className="flex items-center justify-center gap-3">
+                            <a
+                              href={PROFILE_URL}
+                              target="_blank"
+                              rel="noreferrer"
+                              title="GitHub"
+                              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#d0d7de] text-[#1f2328] transition-colors hover:border-[#0969da] hover:bg-[#f6f8fa]"
+                              aria-label="Open Sam Davis Henry R GitHub Profile"
+                            >
+                              <svg viewBox="0 0 16 16" className="h-4 w-4 fill-[#0969da]" aria-hidden="true">
+                                <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" />
+                              </svg>
+                            </a>
+                            <a
+                              href={DISCORD_URL}
+                              target="_blank"
+                              rel="noreferrer"
+                              title="Discord"
+                              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#d0d7de] text-[#5865F2] transition-colors hover:border-[#5865F2] hover:bg-[#f6f8fa]"
+                              aria-label="Join Sam Davis Henry R on Discord"
+                            >
+                              <svg viewBox="0 0 24 24" className="h-4 w-4 fill-[#5865F2]" aria-hidden="true">
+                                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z" />
+                              </svg>
+                            </a>
+                            <a
+                              href={LINKEDIN_URL}
+                              target="_blank"
+                              rel="noreferrer"
+                              title="LinkedIn"
+                              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#d0d7de] text-[#0A66C2] transition-colors hover:border-[#0A66C2] hover:bg-[#f6f8fa]"
+                              aria-label="Connect with Sam Davis Henry R on LinkedIn"
+                            >
+                              <svg viewBox="0 0 24 24" className="h-4 w-4 fill-[#0A66C2]" aria-hidden="true">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065Zm1.782 13.019H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z" />
+                              </svg>
+                            </a>
+                          </div>
                         </div>
                       </section>
                     </div>
@@ -543,10 +575,16 @@ export default function App() {
                             {repo.language}
                           </span>
                           <span className="inline-flex items-center gap-1">
-                            ☆ {repo.stars}
+                            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 fill-[#656d76]" aria-hidden="true">
+                              <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Zm0 2.445L6.615 5.5a.75.75 0 0 1-.564.41l-3.097.45 2.24 2.184a.75.75 0 0 1 .216.664l-.528 3.084 2.769-1.456a.75.75 0 0 1 .698 0l2.77 1.456-.53-3.084a.75.75 0 0 1 .216-.664l2.24-2.183-3.096-.45a.75.75 0 0 1-.564-.41L8 2.694Z" />
+                            </svg>
+                            {repo.stars}
                           </span>
                           <span className="inline-flex items-center gap-1">
-                            ⑂ {repo.forks}
+                            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 fill-[#656d76]" aria-hidden="true">
+                              <path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z" />
+                            </svg>
+                            {repo.forks}
                           </span>
                         </div>
                       </article>
@@ -595,8 +633,18 @@ export default function App() {
                           />
                           {repo.language}
                         </span>
-                        <span>☆ {repo.stars}</span>
-                        <span>⑂ {repo.forks}</span>
+                        <span className="inline-flex items-center gap-1">
+                          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 fill-[#656d76]" aria-hidden="true">
+                            <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Zm0 2.445L6.615 5.5a.75.75 0 0 1-.564.41l-3.097.45 2.24 2.184a.75.75 0 0 1 .216.664l-.528 3.084 2.769-1.456a.75.75 0 0 1 .698 0l2.77 1.456-.53-3.084a.75.75 0 0 1 .216-.664l2.24-2.183-3.096-.45a.75.75 0 0 1-.564-.41L8 2.694Z" />
+                          </svg>
+                          {repo.stars}
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 fill-[#656d76]" aria-hidden="true">
+                            <path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z" />
+                          </svg>
+                          {repo.forks}
+                        </span>
                       </div>
                     </article>
                   ))}
