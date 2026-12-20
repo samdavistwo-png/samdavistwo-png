@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/sam-neon-hero.svg" width="100%" alt="Animated neon cyber mask hero for Sam Davis Henry R" />
+<img src="./assets/sam-cyber-hero.gif" width="100%" alt="Animated neon cyber mask hero for Sam Davis Henry R" />
 
 <br />
 
@@ -25,14 +25,18 @@
       </details>
     </td>
     <td width="32%" align="center" valign="middle">
-      <img src="./assets/sdh-emblem.gif" width="175" alt="Animated SDH cyber shield emblem" />
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./assets/sdh-emblem-dark.gif" />
+        <source media="(prefers-color-scheme: light)" srcset="./assets/sdh-emblem.gif" />
+        <img src="./assets/sdh-emblem.gif" width="180" alt="Animated SDH cyber shield emblem" />
+      </picture>
     </td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td width="68%" valign="top">
+    <td width="64%" valign="top">
       <h3>My purpose</h3>
       <ul>
         <li>Cybersecurity fundamentals and responsible testing</li>
@@ -45,8 +49,12 @@
         <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=2200&pause=700&color=2EC4B6&center=true&vCenter=true&width=360&lines=Nice+to+meet+you!;Explore+my+missions+below.;Build+quietly.+Ship+clearly." alt="Greeting typing animation" />
       </div>
     </td>
-    <td width="32%" align="center" valign="middle">
-      <img src="./assets/cyber-node.gif" width="190" alt="Animated hacker terminal illustration" />
+    <td width="36%" align="center" valign="middle">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./assets/cyber-node-dark.gif" />
+        <source media="(prefers-color-scheme: light)" srcset="./assets/cyber-node.gif" />
+        <img src="./assets/cyber-node.gif" width="235" alt="Animated hooded cyber developer workstation" />
+      </picture>
     </td>
   </tr>
 </table>
@@ -60,9 +68,13 @@
 <img height="170" src="https://github-readme-stats.vercel.app/api?username=samdavistwo-png&show_icons=true&theme=tokyonight&bg_color=0d1117&title_color=facc15&icon_color=38bdf8&text_color=e2e8f0&border_color=3b82f6" alt="My GitHub Stats" />
 <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=samdavistwo-png&layout=compact&theme=tokyonight&bg_color=0d1117&title_color=facc15&text_color=e2e8f0&border_color=3b82f6" alt="My Programming Languages" />
 
+<br /><br />
+
+<img width="100%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=samdavistwo-png&theme=tokyonight" alt="GitHub Contribution Profile Details" />
+
 <br />
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=samdavistwo-png&bg_color=0d1117&color=38bdf8&line=3b82f6&point=facc15&area=true&area_color=2563eb&title_color=38bdf8&custom_title=samdavistwo-png%20(Sam%20Davis%20Henry%20R)" width="100%" alt="GitHub Activity Graph" />
+<img src="https://streak-stats.demolab.com/?user=samdavistwo-png&theme=tokyonight&background=0d1117&ring=3b82f6&fire=facc15&currStreakLabel=38bdf8&border=3b82f6" alt="GitHub Contribution Streak" />
 
 </div>
 

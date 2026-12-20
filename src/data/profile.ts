@@ -162,7 +162,7 @@ export const ACHIEVEMENTS = [
 
 export const UPDATED_README_MARKDOWN = `<div align="center">
 
-<img src="./assets/sam-cyber-hero.svg" width="100%" alt="Animated neon cyber mask hero for Sam Davis Henry R" />
+<img src="./assets/sam-cyber-hero.gif" width="100%" alt="Animated neon cyber mask hero for Sam Davis Henry R" />
 
 <br />
 
@@ -187,7 +187,11 @@ export const UPDATED_README_MARKDOWN = `<div align="center">
       </details>
     </td>
     <td width="32%" align="center" valign="middle">
-      <img src="./assets/sdh-emblem.gif" width="175" alt="Animated SDH cyber shield emblem" />
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./assets/sdh-emblem-dark.gif" />
+        <source media="(prefers-color-scheme: light)" srcset="./assets/sdh-emblem.gif" />
+        <img src="./assets/sdh-emblem.gif" width="180" alt="Animated SDH cyber shield emblem" />
+      </picture>
     </td>
   </tr>
 </table>
@@ -208,7 +212,11 @@ export const UPDATED_README_MARKDOWN = `<div align="center">
       </div>
     </td>
     <td width="32%" align="center" valign="middle">
-      <img src="./assets/cyber-node.gif" width="190" alt="Animated hacker terminal illustration" />
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./assets/cyber-node-dark.gif" />
+        <source media="(prefers-color-scheme: light)" srcset="./assets/cyber-node.gif" />
+        <img src="./assets/cyber-node.gif" width="235" alt="Animated hooded cyber developer workstation" />
+      </picture>
     </td>
   </tr>
 </table>
@@ -224,7 +232,11 @@ export const UPDATED_README_MARKDOWN = `<div align="center">
 
 <br />
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=samdavistwo-png&bg_color=0d1117&color=38bdf8&line=3b82f6&point=facc15&area=true&area_color=2563eb&title_color=38bdf8&custom_title=samdavistwo-png%20(Sam%20Davis%20Henry%20R)" width="100%" alt="GitHub Activity Graph" />
+<img width="100%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=samdavistwo-png&theme=tokyonight" alt="GitHub Contribution Profile Details" />
+
+<br />
+
+<img src="https://streak-stats.demolab.com/?user=samdavistwo-png&theme=tokyonight&background=0d1117&ring=3b82f6&fire=facc15&currStreakLabel=38bdf8&border=3b82f6" alt="GitHub Contribution Streak" />
 
 </div>
 

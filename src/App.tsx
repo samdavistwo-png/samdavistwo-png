@@ -367,8 +367,8 @@ export default function App() {
                         </div>
                       </div>
 
-                      {/* 4. My purpose + Right-Aligned Minimal Cyber Illustration */}
-                      <div className="grid items-center gap-6 md:grid-cols-[1fr_190px]">
+                      {/* 4. My purpose + Right-Aligned Animated Hacker Workstation GIF */}
+                      <div className="grid items-center gap-6 md:grid-cols-[1fr_240px]">
                         <div className="space-y-3">
                           <h2 className="text-2xl font-semibold tracking-tight text-[#1f2328]">
                             My purpose
@@ -392,8 +392,8 @@ export default function App() {
                         <div className="flex justify-center">
                           <img
                             src="/assets/cyber-node.gif"
-                            alt="Animated hacker terminal illustration"
-                            className="h-36 w-48 object-contain"
+                            alt="Animated hooded cyber developer workstation"
+                            className="h-auto w-60 max-w-full rounded-xl object-contain"
                           />
                         </div>
                       </div>
