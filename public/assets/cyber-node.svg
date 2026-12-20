@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180" width="220" height="180">
+  <defs>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle architectural base -->
+  <ellipse cx="110" cy="150" rx="68" ry="12" fill="#e2e8f0" opacity="0.65"/>
+
+  <!-- Minimal floating terminal card -->
+  <rect x="44" y="42" width="132" height="86" rx="10" fill="#ffffff" stroke="#1f2328" stroke-width="2.2"/>
+  <line x1="44" y1="62" x2="176" y2="62" stroke="#d0d7de" stroke-width="1.5"/>
+  <circle cx="58" cy="52" r="3" fill="#ff5f56"/>
+  <circle cx="69" cy="52" r="3" fill="#febc2e"/>
+  <circle cx="80" cy="52" r="3" fill="#27c93f"/>
+
+  <!-- Abstract code lines -->
+  <path d="M60 80 L76 80" stroke="#a855f7" stroke-width="3" stroke-linecap="round"/>
+  <path d="M84 80 L132 80" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+  <path d="M60 95 L112 95" stroke="#06b6d4" stroke-width="3" stroke-linecap="round"/>
+  <path d="M120 95 L154 95" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+  <path d="M60 110 L96 110" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+  <rect x="104" y="106" width="6" height="9" fill="#06b6d4">
+    <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Subtle orbiting nodes -->
+  <circle cx="28" cy="86" r="6" fill="none" stroke="url(#accent)" stroke-width="2"/>
+  <circle cx="192" cy="68" r="7" fill="none" stroke="url(#accent)" stroke-width="2"/>
+  <circle cx="188" cy="126" r="4" fill="#a855f7" opacity="0.7"/>
+  <path d="M34 86 L44 86" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <path d="M176 74 L186 70" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <polygon points="110,16 122,23 122,35 110,42 98,35 98,23" fill="#ffffff" stroke="#1f2328" stroke-width="1.8"/>
+  <circle cx="110" cy="29" r="3" fill="#06b6d4"/>
+</svg>
